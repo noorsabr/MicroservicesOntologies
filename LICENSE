@@ -49,10 +49,9 @@ Human-readable summary: https://creativecommons.org/licenses/by/4.0/
 
 If you use this repository in academic work, please cite:
 
-  @inproceedings{yourpaper2024,
-    title     = {Automated Setup of Exploratory Data Analysis for
-                 Microservice Architectures},
-    author    = {Author, Name and Author, Name},
-    booktitle = {Proceedings of ...},
-    year      = {2024}
-  }
+@article{algburi2026eda,
+  title   = {Automated Setup of Exploratory Data Analysis for Microservice Architectures},
+  author  = {Al-Gburi, Noor and Kocsis, Imre},
+  journal = {Periodica Polytechnica Electrical Engineering and Computer Science},
+  year    = {2026}
+}
