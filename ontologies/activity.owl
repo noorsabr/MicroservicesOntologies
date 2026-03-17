@@ -1,0 +1,226 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://www.semanticweb.org/aklen/ontologies/2021/1/activity"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="http://www.semanticweb.org/aklen/ontologies/2021/1/activity">
+    <Prefix name="" IRI="http://www.semanticweb.org/aklen/ontologies/2021/1/activity"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Declaration>
+        <Class IRI="#Activity"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#AlternatingActivity"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#AtomicActivity"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CompositeActivity"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ForkedActivity"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SequentialActivity"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Service"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SyncSemantic"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#TraceId"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#WaitForAll"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#WaitForAny"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#executedBy"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#executes"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#finishedBySubactivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#finishesParentActivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasGappedPredecessorSiblingActivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasGappedSuccessorSiblingActivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasImmediatePredecessorSiblingActivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasImmediateSuccessorSiblingActivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasParentActivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasSiblingActivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasSubactivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasSyncSemantic"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasTraceId"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#isSyncSemanticOf"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#isTraceIdOf"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#startedBySubactivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#startsParentActivity"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="#AlternatingActivity"/>
+        <Class IRI="#CompositeActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#AtomicActivity"/>
+        <Class IRI="#Activity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CompositeActivity"/>
+        <Class IRI="#Activity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ForkedActivity"/>
+        <Class IRI="#CompositeActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ForkedActivity"/>
+        <ObjectExactCardinality cardinality="1">
+            <ObjectProperty IRI="#hasSyncSemantic"/>
+            <Class IRI="#SyncSemantic"/>
+        </ObjectExactCardinality>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SequentialActivity"/>
+        <Class IRI="#CompositeActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#WaitForAll"/>
+        <Class IRI="#SyncSemantic"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#WaitForAny"/>
+        <Class IRI="#SyncSemantic"/>
+    </SubClassOf>
+    <DisjointClasses>
+        <Class IRI="#Activity"/>
+        <Class IRI="#Service"/>
+        <Class IRI="#SyncSemantic"/>
+        <Class IRI="#TraceId"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#AlternatingActivity"/>
+        <Class IRI="#ForkedActivity"/>
+        <Class IRI="#SequentialActivity"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#AtomicActivity"/>
+        <Class IRI="#CompositeActivity"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#WaitForAll"/>
+        <Class IRI="#WaitForAny"/>
+    </DisjointClasses>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#executedBy"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#executes"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#finishedBySubactivity"/>
+        <ObjectProperty IRI="#hasSubactivity"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#finishesParentActivity"/>
+        <ObjectProperty IRI="#hasParentActivity"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasGappedPredecessorSiblingActivity"/>
+        <ObjectProperty IRI="#hasSiblingActivity"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasGappedSuccessorSiblingActivity"/>
+        <ObjectProperty IRI="#hasSiblingActivity"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasImmediatePredecessorSiblingActivity"/>
+        <ObjectProperty IRI="#hasSiblingActivity"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasImmediateSuccessorSiblingActivity"/>
+        <ObjectProperty IRI="#hasSiblingActivity"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasSiblingActivity"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasSyncSemantic"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasTraceId"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#isSyncSemanticOf"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#isTraceIdOf"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#startedBySubactivity"/>
+        <ObjectProperty IRI="#hasSubactivity"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#startsParentActivity"/>
+        <ObjectProperty IRI="#hasParentActivity"/>
+    </SubObjectPropertyOf>
+</Ontology>
+
+
+
+<!-- Generated by the OWL API (version 4.5.9.2019-02-01T07:24:44Z) https://github.com/owlcs/owlapi -->
+

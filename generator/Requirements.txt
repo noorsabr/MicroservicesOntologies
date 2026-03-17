@@ -1,0 +1,47 @@
+# =============================================================================
+# Python dependencies for the Microservice EDA Ontology Generator
+#
+# Install with:
+#   pip install -r Requirements.txt
+#
+# Tested with Python 3.9+
+# =============================================================================
+
+# --- OWL Ontology Loading ---
+owlready2>=0.46           # Load, query, and reason over OWL/RDF ontologies
+
+# --- Jupyter Notebook Generation ---
+nbformat>=5.7             # Create and write .ipynb notebook files programmatically
+
+# --- Data Processing ---
+pandas>=1.5               # DataFrame operations, trace data parsing
+numpy>=1.23               # Numerical operations used in generated notebook cells
+
+# --- Interactive Visualisation (hvplot / HoloViews / Plotly stack) ---
+plotly>=5.13              # Interactive charts (histograms, box plots, scatter, subplots)
+holoviews>=1.16           # High-level declarative plotting library
+hvplot>=0.8               # Pandas-friendly hvplot interface (histogram, box, scatter)
+
+# --- Parallel Coordinates (Drill-Down Plots) ---
+hiplot>=0.1.33            # Facebook HiPlot — parallel coordinates in Jupyter notebooks
+
+# --- Static Visualisation ---
+matplotlib>=3.6           # Static plotting; also used by the call-graph SVG script
+seaborn>=0.12             # Statistical plot styling used in generated notebook cells
+
+# --- Call Graph Visualisation ---
+networkx>=2.8             # Directed graph construction for service-operation call graphs
+
+# --- Notebook Execution Environment ---
+jupyter>=1.0              # Required to open and run the generated .ipynb notebooks
+
+# =============================================================================
+# SYSTEM DEPENDENCY (not installable via pip):
+#
+# Graphviz must be installed as a system package for the call-graph SVG script.
+# The 'dot' executable must be available on your PATH.
+#
+#   Ubuntu/Debian : sudo apt-get install graphviz
+#   macOS (Brew)  : brew install graphviz
+#   Windows       : https://graphviz.org/download/
+# =============================================================================

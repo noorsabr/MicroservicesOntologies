@@ -1,0 +1,45 @@
+Ontologies description:
+
+	activity.owl: is the activity ontology from Attila
+
+	Extended-Activity.owx: the activity ontology + the microservices concepts with its individuals
+
+	eda-onto.owx:  contain classes and object properties of the suggesed visulization.
+
+	json-onto.owx: contains the classes of the json file, field and the object properties.
+
+	temporal-onto.owx: contains the temporal classes and object properties.
+
+	extended-activity-onto.owx: contains all the ontologies and the swrl rules. ready to start the reasoner, save and export the inferred axioms for further use. (I attached it along with this little guide file)
+
+	big-onto: is the ontology which contain every inferred axioms, all the rules, and can directly used in the generator. (you may see that it doesn't have any inferred axiom if you start the reasoner thats because i saved it as extracted ontology with eveything) 
+
+
+
+To get the big ontology with the inferences, do the following: 
+	
+	- Open Protege and open the Extended-Activity.owx ontology and start import other ontologyies (eda-onto.owx, json-onto.owx, temporal-onto.owx). 
+	- Go to Active ontology tab -> Direct Imports (+) -> Choose the first option (Import an ontology contained in a local file) -> choose the desired ontology file (one by one) -> continue -> finish
+	- Repeat for the other ontologies files.
+	- Start the Reasoner
+	- Start writing the SWRL rules (Recommended: all in one)
+	- Click OWL+SWRL -> Drools
+	- Run Drools
+	- Click Drools->OWL
+
+The Rules: 
+	R1: Activity(?act) ^ swrlx:makeOWLThing(?st, ?act) -> hasStart(?act, ?st) ^ Start(?st)
+
+	R2: Activity(?act) ^ swrlx:makeOWLThing(?dur, ?act) -> hasDuration(?act, ?dur) ^ Duration(?dur)
+
+	R3: Activity(?act) ^ swrlx:makeOWLThing(?en, ?act) -> hasEnd(?act, ?en) ^ End(?en)
+
+	R4: TemporalData(?tempd) ^ swrlx:makeOWLThing(?jsf, ?tempd) -> hasJSONField(?tempd, ?jsf) ^ JSONField(?jsf)
+
+	R5: Duration(?dur) ^ swrlx:makeOWLThing(?hist, ?dur) -> hasPlot(?dur, ?hist) ^ Histogram(?hist) ^ hasX-Axis(?hist, ?dur)
+
+	R6: Duration(?dur) ^ swrlx:makeOWLThing(?box, ?dur) -> hasPlot(?dur, ?box) ^ BoxPlot(?box) ^ hasX-Axis(?box, ?dur)
+
+	R7: Activity(?act) ^ Duration(?dur) ^ Start(?st) ^ hasDuration(?act, ?dur) ^ hasStart(?act, ?st) ^ swrlx:makeOWLThing(?scat, ?act) -> hasPlot(?dur, ?scat) ^ hasPlot(?st, ?scat) ^ ScatterPlot(?scat) ^ hasX-Axis(?scat, ?st) ^ hasY-Axis(?scat, ?dur)
+
+	R8: Duration(?dur) ^ swrlx:makeOWLThing(?line, ?dur) -> hasPlot(?dur, ?line) ^ LineChart(?line) ^ hasX-Axis(?line, ?dur)

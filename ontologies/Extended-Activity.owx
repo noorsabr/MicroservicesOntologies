@@ -1,0 +1,1031 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="http://www.semanticweb.org/aklen/ontologies/2021/1/activity"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="http://www.semanticweb.org/aklen/ontologies/2021/1/activity">
+    <Prefix name="" IRI="http://www.semanticweb.org/aklen/ontologies/2021/1/activity"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Prefix name="activity" IRI="http://www.semanticweb.org/aklen/ontologies/2021/1/activity#"/>
+    <Declaration>
+        <Class IRI="#Activity"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#AlternatingActivity"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#AtomicActivity"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#CompositeActivity"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ForkedActivity"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SequentialActivity"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Service"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SyncSemantic"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#TraceId"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#WaitForAll"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#WaitForAny"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#basic-service"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#config-service"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#order-service"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#price-service"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#route-service"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#seat-service"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#station-service"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ticketinfo-service"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#train-service"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#travel-service"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#basic-service/GET"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#basic-service/error"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#basic-service/queryForStationId"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#basic-service/queryForTravel"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#config-service/retrieve"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#order-service/calculateSoldTicket"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#order-service/getTicketListByDateAndTripId"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#price-service/query"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#route-service/queryById"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#seat-service/GET"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#seat-service/POST"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#seat-service/getLeftTicketOfInterval"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#station-service/error"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#station-service/queryForStationId"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ticketinfo-service/GET"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ticketinfo-service/POST"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ticketinfo-service/error"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ticketinfo-service/queryForStationId"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ticketinfo-service/queryForTravel"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#train-service/retrieve"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#travel-service/GET"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#travel-service/POST"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#travel-service/error"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#travel-service/getRouteByTripId"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#travel-service/getTrainTypeByTripId"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#travel-service/queryInfo"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#travel-service/retrieve"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#SiblingOf"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#executedBy"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#executes"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#finishedBySubactivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#finishesParentActivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasGappedPredecessorSiblingActivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasGappedSuccessorSiblingActivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasImmediatePredecessorSiblingActivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasImmediateSuccessorSiblingActivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasParentActivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasSiblingActivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasSubactivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasSyncSemantic"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasTraceId"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#isSyncSemanticOf"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#isTraceIdOf"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#startedBySubactivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#startsParentActivity"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_basic_service"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_basic_service_GET"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_basic_service_error"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_basic_service_queryForStationId"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_basic_service_queryForTravel"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_config_service"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_config_service_retrieve"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_order_service"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_order_service_calculateSoldTicket"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_order_service_getTicketListByDateAndTripId"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_price_service"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_price_service_query"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_route_service"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_route_service_queryById"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_seat_service"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_seat_service_GET"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_seat_service_POST"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_seat_service_getLeftTicketOfInterval"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_station_service"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_station_service_error"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_station_service_queryForStationId"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_ticketinfo_service"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_ticketinfo_service_GET"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_ticketinfo_service_POST"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_ticketinfo_service_error"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_ticketinfo_service_queryForStationId"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_ticketinfo_service_queryForTravel"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_train_service"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_train_service_retrieve"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_travel_service"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_travel_service_GET"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_travel_service_POST"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_travel_service_error"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_travel_service_getRouteByTripId"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_travel_service_getTrainByTripId"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_travel_service_queryInfo"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ind_travel_service_retrieve"/>
+    </Declaration>
+    <SubClassOf>
+        <Class IRI="#AlternatingActivity"/>
+        <Class IRI="#CompositeActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#AtomicActivity"/>
+        <Class IRI="#Activity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#CompositeActivity"/>
+        <Class IRI="#Activity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ForkedActivity"/>
+        <Class IRI="#CompositeActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ForkedActivity"/>
+        <ObjectExactCardinality cardinality="1">
+            <ObjectProperty IRI="#hasSyncSemantic"/>
+            <Class IRI="#SyncSemantic"/>
+        </ObjectExactCardinality>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SequentialActivity"/>
+        <Class IRI="#CompositeActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#WaitForAll"/>
+        <Class IRI="#SyncSemantic"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#WaitForAny"/>
+        <Class IRI="#SyncSemantic"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#basic-service"/>
+        <Class IRI="#Service"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#config-service"/>
+        <Class IRI="#Service"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#order-service"/>
+        <Class IRI="#Service"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#price-service"/>
+        <Class IRI="#Service"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#route-service"/>
+        <Class IRI="#Service"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#seat-service"/>
+        <Class IRI="#Service"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#station-service"/>
+        <Class IRI="#Service"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ticketinfo-service"/>
+        <Class IRI="#Service"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#train-service"/>
+        <Class IRI="#Service"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#travel-service"/>
+        <Class IRI="#Service"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#basic-service/GET"/>
+        <Class IRI="#ForkedActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#basic-service/error"/>
+        <Class IRI="#AtomicActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#basic-service/queryForStationId"/>
+        <Class IRI="#AlternatingActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#basic-service/queryForTravel"/>
+        <Class IRI="#AlternatingActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#config-service/retrieve"/>
+        <Class IRI="#AlternatingActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#order-service/calculateSoldTicket"/>
+        <Class IRI="#AlternatingActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#order-service/getTicketListByDateAndTripId"/>
+        <Class IRI="#AlternatingActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#price-service/query"/>
+        <Class IRI="#ForkedActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#route-service/queryById"/>
+        <Class IRI="#ForkedActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#seat-service/GET"/>
+        <Class IRI="#AlternatingActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#seat-service/POST"/>
+        <Class IRI="#AlternatingActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#seat-service/getLeftTicketOfInterval"/>
+        <Class IRI="#ForkedActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#station-service/error"/>
+        <Class IRI="#AtomicActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#station-service/queryForStationId"/>
+        <Class IRI="#ForkedActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ticketinfo-service/GET"/>
+        <Class IRI="#AlternatingActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ticketinfo-service/POST"/>
+        <Class IRI="#AlternatingActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ticketinfo-service/error"/>
+        <Class IRI="#AtomicActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ticketinfo-service/queryForStationId"/>
+        <Class IRI="#AlternatingActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ticketinfo-service/queryForTravel"/>
+        <Class IRI="#AlternatingActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#train-service/retrieve"/>
+        <Class IRI="#ForkedActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#travel-service/GET"/>
+        <Class IRI="#ForkedActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#travel-service/POST"/>
+        <Class IRI="#ForkedActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#travel-service/error"/>
+        <Class IRI="#AtomicActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#travel-service/getRouteByTripId"/>
+        <Class IRI="#AlternatingActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#travel-service/getTrainTypeByTripId"/>
+        <Class IRI="#AlternatingActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#travel-service/queryInfo"/>
+        <Class IRI="#AtomicActivity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#travel-service/retrieve"/>
+        <Class IRI="#AtomicActivity"/>
+    </SubClassOf>
+    <DisjointClasses>
+        <Class IRI="#AlternatingActivity"/>
+        <Class IRI="#ForkedActivity"/>
+        <Class IRI="#SequentialActivity"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#AtomicActivity"/>
+        <Class IRI="#CompositeActivity"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#Service"/>
+        <Class IRI="#SyncSemantic"/>
+        <Class IRI="#TraceId"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class IRI="#WaitForAll"/>
+        <Class IRI="#WaitForAny"/>
+    </DisjointClasses>
+    <ClassAssertion>
+        <Class IRI="#basic-service"/>
+        <NamedIndividual IRI="#ind_basic_service"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#basic-service/GET"/>
+        <NamedIndividual IRI="#ind_basic_service_GET"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#basic-service/error"/>
+        <NamedIndividual IRI="#ind_basic_service_error"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#basic-service/queryForStationId"/>
+        <NamedIndividual IRI="#ind_basic_service_queryForStationId"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#basic-service/queryForTravel"/>
+        <NamedIndividual IRI="#ind_basic_service_queryForTravel"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#config-service"/>
+        <NamedIndividual IRI="#ind_config_service"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#config-service/retrieve"/>
+        <NamedIndividual IRI="#ind_config_service_retrieve"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#order-service"/>
+        <NamedIndividual IRI="#ind_order_service"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#order-service/calculateSoldTicket"/>
+        <NamedIndividual IRI="#ind_order_service_calculateSoldTicket"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#order-service/getTicketListByDateAndTripId"/>
+        <NamedIndividual IRI="#ind_order_service_getTicketListByDateAndTripId"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#price-service"/>
+        <NamedIndividual IRI="#ind_price_service"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#price-service/query"/>
+        <NamedIndividual IRI="#ind_price_service_query"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#route-service"/>
+        <NamedIndividual IRI="#ind_route_service"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#route-service/queryById"/>
+        <NamedIndividual IRI="#ind_route_service_queryById"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#seat-service"/>
+        <NamedIndividual IRI="#ind_seat_service"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#seat-service/GET"/>
+        <NamedIndividual IRI="#ind_seat_service_GET"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#seat-service/POST"/>
+        <NamedIndividual IRI="#ind_seat_service_POST"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#seat-service/getLeftTicketOfInterval"/>
+        <NamedIndividual IRI="#ind_seat_service_getLeftTicketOfInterval"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#station-service"/>
+        <NamedIndividual IRI="#ind_station_service"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#AtomicActivity"/>
+        <NamedIndividual IRI="#ind_station_service_error"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#station-service/queryForStationId"/>
+        <NamedIndividual IRI="#ind_station_service_queryForStationId"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ticketinfo-service"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ticketinfo-service/GET"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service_GET"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ticketinfo-service/POST"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service_POST"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ticketinfo-service/error"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service_error"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ticketinfo-service/queryForStationId"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service_queryForStationId"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ticketinfo-service/queryForTravel"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service_queryForTravel"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#train-service"/>
+        <NamedIndividual IRI="#ind_train_service"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#train-service/retrieve"/>
+        <NamedIndividual IRI="#ind_train_service_retrieve"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#travel-service"/>
+        <NamedIndividual IRI="#ind_travel_service"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#travel-service/GET"/>
+        <NamedIndividual IRI="#ind_travel_service_GET"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#travel-service/POST"/>
+        <NamedIndividual IRI="#ind_travel_service_POST"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#travel-service/error"/>
+        <NamedIndividual IRI="#ind_travel_service_error"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#travel-service/getRouteByTripId"/>
+        <NamedIndividual IRI="#ind_travel_service_getRouteByTripId"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#travel-service/getTrainTypeByTripId"/>
+        <NamedIndividual IRI="#ind_travel_service_getTrainByTripId"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#travel-service/queryInfo"/>
+        <NamedIndividual IRI="#ind_travel_service_queryInfo"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#travel-service/retrieve"/>
+        <NamedIndividual IRI="#ind_travel_service_retrieve"/>
+    </ClassAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_basic_service_GET"/>
+        <NamedIndividual IRI="#ind_price_service_query"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_basic_service_GET"/>
+        <NamedIndividual IRI="#ind_route_service_queryById"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_basic_service_GET"/>
+        <NamedIndividual IRI="#ind_station_service_queryForStationId"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_basic_service_GET"/>
+        <NamedIndividual IRI="#ind_train_service_retrieve"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSiblingActivity"/>
+        <NamedIndividual IRI="#ind_basic_service_GET"/>
+        <NamedIndividual IRI="#ind_travel_service_GET"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_basic_service_GET"/>
+        <NamedIndividual IRI="#ind_basic_service_queryForStationId"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_basic_service_GET"/>
+        <NamedIndividual IRI="#ind_basic_service_queryForTravel"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_basic_service_queryForStationId"/>
+        <NamedIndividual IRI="#ind_basic_service_GET"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_basic_service_queryForStationId"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service_GET"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_basic_service_queryForTravel"/>
+        <NamedIndividual IRI="#ind_basic_service_GET"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSiblingActivity"/>
+        <NamedIndividual IRI="#ind_basic_service_queryForTravel"/>
+        <NamedIndividual IRI="#ind_basic_service_queryForStationId"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_basic_service_queryForTravel"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service_POST"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_config_service_retrieve"/>
+        <NamedIndividual IRI="#ind_seat_service_GET"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_order_service_getTicketListByDateAndTripId"/>
+        <NamedIndividual IRI="#ind_seat_service_POST"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_price_service_query"/>
+        <NamedIndividual IRI="#ind_basic_service_GET"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_route_service_queryById"/>
+        <NamedIndividual IRI="#ind_basic_service_GET"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_route_service_queryById"/>
+        <NamedIndividual IRI="#ind_travel_service_GET"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_seat_service_GET"/>
+        <NamedIndividual IRI="#ind_config_service_retrieve"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_seat_service_GET"/>
+        <NamedIndividual IRI="#ind_travel_service_getRouteByTripId"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_seat_service_GET"/>
+        <NamedIndividual IRI="#ind_travel_service_getTrainByTripId"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_seat_service_GET"/>
+        <NamedIndividual IRI="#ind_seat_service_getLeftTicketOfInterval"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_seat_service_POST"/>
+        <NamedIndividual IRI="#ind_order_service_getTicketListByDateAndTripId"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_seat_service_POST"/>
+        <NamedIndividual IRI="#ind_seat_service_getLeftTicketOfInterval"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_seat_service_getLeftTicketOfInterval"/>
+        <NamedIndividual IRI="#ind_seat_service_GET"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_seat_service_getLeftTicketOfInterval"/>
+        <NamedIndividual IRI="#ind_seat_service_POST"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_seat_service_getLeftTicketOfInterval"/>
+        <NamedIndividual IRI="#ind_travel_service_POST"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_station_service_queryForStationId"/>
+        <NamedIndividual IRI="#ind_basic_service_GET"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service_GET"/>
+        <NamedIndividual IRI="#ind_basic_service_queryForStationId"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service_GET"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service_queryForStationId"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service_POST"/>
+        <NamedIndividual IRI="#ind_basic_service_queryForTravel"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service_POST"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service_queryForTravel"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service_queryForStationId"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service_GET"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service_queryForStationId"/>
+        <NamedIndividual IRI="#ind_travel_service_GET"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service_queryForTravel"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service_POST"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service_queryForTravel"/>
+        <NamedIndividual IRI="#ind_travel_service_POST"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_train_service_retrieve"/>
+        <NamedIndividual IRI="#ind_basic_service_GET"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_train_service_retrieve"/>
+        <NamedIndividual IRI="#ind_travel_service_GET"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_travel_service_GET"/>
+        <NamedIndividual IRI="#ind_order_service_calculateSoldTicket"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_travel_service_GET"/>
+        <NamedIndividual IRI="#ind_route_service_queryById"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_travel_service_GET"/>
+        <NamedIndividual IRI="#ind_ticketinfo_service_queryForStationId"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_travel_service_GET"/>
+        <NamedIndividual IRI="#ind_train_service_retrieve"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_travel_service_GET"/>
+        <NamedIndividual IRI="#ind_travel_service_getRouteByTripId"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_travel_service_GET"/>
+        <NamedIndividual IRI="#ind_travel_service_getTrainByTripId"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_travel_service_GET"/>
+        <NamedIndividual IRI="#ind_travel_service_queryInfo"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_travel_service_POST"/>
+        <NamedIndividual IRI="#ind_seat_service_getLeftTicketOfInterval"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_travel_service_POST"/>
+        <NamedIndividual IRI="#ind_travel_service_getTrainByTripId"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_travel_service_POST"/>
+        <NamedIndividual IRI="#ind_travel_service_queryInfo"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_travel_service_getRouteByTripId"/>
+        <NamedIndividual IRI="#ind_travel_service_GET"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSiblingActivity"/>
+        <NamedIndividual IRI="#ind_travel_service_getRouteByTripId"/>
+        <NamedIndividual IRI="#ind_travel_service_queryInfo"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_travel_service_getRouteByTripId"/>
+        <NamedIndividual IRI="#ind_seat_service_GET"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_travel_service_getTrainByTripId"/>
+        <NamedIndividual IRI="#ind_travel_service_GET"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSiblingActivity"/>
+        <NamedIndividual IRI="#ind_travel_service_getTrainByTripId"/>
+        <NamedIndividual IRI="#ind_travel_service_getRouteByTripId"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSiblingActivity"/>
+        <NamedIndividual IRI="#ind_travel_service_getTrainByTripId"/>
+        <NamedIndividual IRI="#ind_travel_service_queryInfo"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <NamedIndividual IRI="#ind_travel_service_getTrainByTripId"/>
+        <NamedIndividual IRI="#ind_seat_service_GET"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_travel_service_queryInfo"/>
+        <NamedIndividual IRI="#ind_travel_service_GET"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <NamedIndividual IRI="#ind_travel_service_queryInfo"/>
+        <NamedIndividual IRI="#ind_travel_service_POST"/>
+    </ObjectPropertyAssertion>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#executedBy"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#executes"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#finishedBySubactivity"/>
+        <ObjectProperty IRI="#hasSubactivity"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#finishesParentActivity"/>
+        <ObjectProperty IRI="#hasParentActivity"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasGappedPredecessorSiblingActivity"/>
+        <ObjectProperty IRI="#hasSiblingActivity"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasGappedSuccessorSiblingActivity"/>
+        <ObjectProperty IRI="#hasSiblingActivity"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasImmediatePredecessorSiblingActivity"/>
+        <ObjectProperty IRI="#hasSiblingActivity"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasImmediateSuccessorSiblingActivity"/>
+        <ObjectProperty IRI="#hasSiblingActivity"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasParentActivity"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasSiblingActivity"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasSubactivity"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasSyncSemantic"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasTraceId"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#isSyncSemanticOf"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#isTraceIdOf"/>
+        <ObjectProperty abbreviatedIRI="owl:topObjectProperty"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#startedBySubactivity"/>
+        <ObjectProperty IRI="#hasSubactivity"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#startsParentActivity"/>
+        <ObjectProperty IRI="#hasParentActivity"/>
+    </SubObjectPropertyOf>
+    <InverseObjectProperties>
+        <ObjectProperty IRI="#SiblingOf"/>
+        <ObjectProperty IRI="#hasSiblingActivity"/>
+    </InverseObjectProperties>
+</Ontology>
+
+
+
+<!-- Generated by the OWL API (version 4.5.25.2023-02-15T19:15:49Z) https://github.com/owlcs/owlapi -->
+

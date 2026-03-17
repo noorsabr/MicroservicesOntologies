@@ -1,0 +1,748 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  =============================================================================
+  SWRL Inference Rules — Microservice EDA Ontology
+  =============================================================================
+  These rules are applied inside Protégé (≥ 5.5) using the SWRL Tab plugin
+  with the Drools rule engine bridge.
+
+  Workflow to apply these rules:
+    1. Open extended-activity-onto.owx in Protégé.
+    2. Open the SWRL Rules tab and paste each <Rule> body below.
+    3. Start the reasoner (HermiT or Pellet).
+    4. Click: OWL+SWRL → Drools → Run Drools → Drools → OWL.
+    5. Export inferred axioms as ontologies/big-onto.
+
+  Namespace prefixes used in these rules:
+    - Activity, Start, End, Duration        →  temporal-onto.owx
+    - TemporalData, JSONField               →  json-onto.owx  /  temporal-onto.owx
+    - Histogram, BoxPlot, ScatterPlot,
+      LineChart, hasPlot, hasX-Axis,
+      hasY-Axis                             →  eda-onto.owx
+    - hasStart, hasDuration, hasEnd,
+      hasJSONField                          →  temporal-onto.owx / json-onto.owx
+    - swrlx:makeOWLThing                    →  SWRL built-in extension
+  =============================================================================
+-->
+
+<SWRLRules
+  xmlns:swrl="http://www.w3.org/2003/11/swrl#"
+  xmlns:swrlb="http://www.w3.org/2003/11/swrlb#"
+  xmlns:swrlx="http://swrl.stanford.edu/ontologies/built-ins/3.3/swrlx.owl#"
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+
+
+  <!-- ===========================================================
+       R1 — Create a Start temporal individual for every Activity
+       ===========================================================
+       Human-readable form:
+         Activity(?act) ^ swrlx:makeOWLThing(?st, ?act)
+           -> hasStart(?act, ?st) ^ Start(?st)
+
+       Rationale:
+         Every activity in the trace data has a recorded start timestamp.
+         This rule automatically instantiates a fresh Start individual
+         (?st) for each Activity individual (?act) and links them via
+         the hasStart object property. The resulting individuals become
+         candidates for JSON field binding in R4 and scatter plot
+         generation in R7.
+  =========================================================== -->
+  <swrl:Imp rdf:about="#R1_CreateStartForActivity">
+    <rdfs:label>R1</rdfs:label>
+    <rdfs:comment>
+      Creates a Start temporal individual for each Activity individual
+      and links it via hasStart. Feeds into R4 (JSON binding) and R7
+      (ScatterPlot generation).
+    </rdfs:comment>
+    <swrl:body>
+      <swrl:AtomList>
+        <rdf:first>
+          <!-- Antecedent 1: ?act must be an instance of Activity -->
+          <swrl:ClassAtom>
+            <swrl:classPredicate rdf:resource="#Activity"/>
+            <swrl:argument1 rdf:resource="urn:swrl:var#act"/>
+          </swrl:ClassAtom>
+        </rdf:first>
+        <rdf:rest>
+          <swrl:AtomList>
+            <rdf:first>
+              <!-- Antecedent 2: create a fresh OWL individual ?st seeded by ?act -->
+              <swrl:BuiltinAtom>
+                <swrl:builtin rdf:resource="swrlx:makeOWLThing"/>
+                <swrl:arguments>
+                  <rdf:first rdf:resource="urn:swrl:var#st"/>
+                  <rdf:rest>
+                    <rdf:first rdf:resource="urn:swrl:var#act"/>
+                    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                  </rdf:rest>
+                </swrl:arguments>
+              </swrl:BuiltinAtom>
+            </rdf:first>
+            <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+          </swrl:AtomList>
+        </rdf:rest>
+      </swrl:AtomList>
+    </swrl:body>
+    <swrl:head>
+      <swrl:AtomList>
+        <rdf:first>
+          <!-- Consequent 1: assert hasStart(?act, ?st) -->
+          <swrl:IndividualPropertyAtom>
+            <swrl:propertyPredicate rdf:resource="#hasStart"/>
+            <swrl:argument1 rdf:resource="urn:swrl:var#act"/>
+            <swrl:argument2 rdf:resource="urn:swrl:var#st"/>
+          </swrl:IndividualPropertyAtom>
+        </rdf:first>
+        <rdf:rest>
+          <swrl:AtomList>
+            <rdf:first>
+              <!-- Consequent 2: classify ?st as Start -->
+              <swrl:ClassAtom>
+                <swrl:classPredicate rdf:resource="#Start"/>
+                <swrl:argument1 rdf:resource="urn:swrl:var#st"/>
+              </swrl:ClassAtom>
+            </rdf:first>
+            <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+          </swrl:AtomList>
+        </rdf:rest>
+      </swrl:AtomList>
+    </swrl:head>
+  </swrl:Imp>
+
+
+  <!-- ===========================================================
+       R2 — Create a Duration temporal individual for every Activity
+       ===========================================================
+       Human-readable form:
+         Activity(?act) ^ swrlx:makeOWLThing(?dur, ?act)
+           -> hasDuration(?act, ?dur) ^ Duration(?dur)
+
+       Rationale:
+         Each span in the trace carries an execution duration value.
+         This rule creates a Duration individual (?dur) for every
+         Activity (?act) and binds it via hasDuration. Duration
+         individuals are the primary targets for plot generation
+         rules R5, R6, R7, and R8.
+  =========================================================== -->
+  <swrl:Imp rdf:about="#R2_CreateDurationForActivity">
+    <rdfs:label>R2</rdfs:label>
+    <rdfs:comment>
+      Creates a Duration temporal individual for each Activity individual
+      and links it via hasDuration. Duration individuals are used by R5
+      (Histogram), R6 (BoxPlot), R7 (ScatterPlot), and R8 (LineChart).
+    </rdfs:comment>
+    <swrl:body>
+      <swrl:AtomList>
+        <rdf:first>
+          <swrl:ClassAtom>
+            <swrl:classPredicate rdf:resource="#Activity"/>
+            <swrl:argument1 rdf:resource="urn:swrl:var#act"/>
+          </swrl:ClassAtom>
+        </rdf:first>
+        <rdf:rest>
+          <swrl:AtomList>
+            <rdf:first>
+              <swrl:BuiltinAtom>
+                <swrl:builtin rdf:resource="swrlx:makeOWLThing"/>
+                <swrl:arguments>
+                  <rdf:first rdf:resource="urn:swrl:var#dur"/>
+                  <rdf:rest>
+                    <rdf:first rdf:resource="urn:swrl:var#act"/>
+                    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                  </rdf:rest>
+                </swrl:arguments>
+              </swrl:BuiltinAtom>
+            </rdf:first>
+            <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+          </swrl:AtomList>
+        </rdf:rest>
+      </swrl:AtomList>
+    </swrl:body>
+    <swrl:head>
+      <swrl:AtomList>
+        <rdf:first>
+          <swrl:IndividualPropertyAtom>
+            <swrl:propertyPredicate rdf:resource="#hasDuration"/>
+            <swrl:argument1 rdf:resource="urn:swrl:var#act"/>
+            <swrl:argument2 rdf:resource="urn:swrl:var#dur"/>
+          </swrl:IndividualPropertyAtom>
+        </rdf:first>
+        <rdf:rest>
+          <swrl:AtomList>
+            <rdf:first>
+              <swrl:ClassAtom>
+                <swrl:classPredicate rdf:resource="#Duration"/>
+                <swrl:argument1 rdf:resource="urn:swrl:var#dur"/>
+              </swrl:ClassAtom>
+            </rdf:first>
+            <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+          </swrl:AtomList>
+        </rdf:rest>
+      </swrl:AtomList>
+    </swrl:head>
+  </swrl:Imp>
+
+
+  <!-- ===========================================================
+       R3 — Create an End temporal individual for every Activity
+       ===========================================================
+       Human-readable form:
+         Activity(?act) ^ swrlx:makeOWLThing(?en, ?act)
+           -> hasEnd(?act, ?en) ^ End(?en)
+
+       Rationale:
+         To fully characterise the temporal extent of an activity,
+         an End timestamp is required alongside Start and Duration.
+         This rule creates an End individual (?en) for every Activity
+         (?act). End individuals are subclasses of TemporalData and
+         thus trigger R4 for JSON field binding automatically.
+  =========================================================== -->
+  <swrl:Imp rdf:about="#R3_CreateEndForActivity">
+    <rdfs:label>R3</rdfs:label>
+    <rdfs:comment>
+      Creates an End temporal individual for each Activity individual
+      and links it via hasEnd. End is a subclass of TemporalData, so
+      R4 will bind it to a corresponding JSON field.
+    </rdfs:comment>
+    <swrl:body>
+      <swrl:AtomList>
+        <rdf:first>
+          <swrl:ClassAtom>
+            <swrl:classPredicate rdf:resource="#Activity"/>
+            <swrl:argument1 rdf:resource="urn:swrl:var#act"/>
+          </swrl:ClassAtom>
+        </rdf:first>
+        <rdf:rest>
+          <swrl:AtomList>
+            <rdf:first>
+              <swrl:BuiltinAtom>
+                <swrl:builtin rdf:resource="swrlx:makeOWLThing"/>
+                <swrl:arguments>
+                  <rdf:first rdf:resource="urn:swrl:var#en"/>
+                  <rdf:rest>
+                    <rdf:first rdf:resource="urn:swrl:var#act"/>
+                    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                  </rdf:rest>
+                </swrl:arguments>
+              </swrl:BuiltinAtom>
+            </rdf:first>
+            <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+          </swrl:AtomList>
+        </rdf:rest>
+      </swrl:AtomList>
+    </swrl:body>
+    <swrl:head>
+      <swrl:AtomList>
+        <rdf:first>
+          <swrl:IndividualPropertyAtom>
+            <swrl:propertyPredicate rdf:resource="#hasEnd"/>
+            <swrl:argument1 rdf:resource="urn:swrl:var#act"/>
+            <swrl:argument2 rdf:resource="urn:swrl:var#en"/>
+          </swrl:IndividualPropertyAtom>
+        </rdf:first>
+        <rdf:rest>
+          <swrl:AtomList>
+            <rdf:first>
+              <swrl:ClassAtom>
+                <swrl:classPredicate rdf:resource="#End"/>
+                <swrl:argument1 rdf:resource="urn:swrl:var#en"/>
+              </swrl:ClassAtom>
+            </rdf:first>
+            <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+          </swrl:AtomList>
+        </rdf:rest>
+      </swrl:AtomList>
+    </swrl:head>
+  </swrl:Imp>
+
+
+  <!-- ===========================================================
+       R4 — Bind every TemporalData individual to a JSON field
+       ===========================================================
+       Human-readable form:
+         TemporalData(?tempd) ^ swrlx:makeOWLThing(?jsf, ?tempd)
+           -> hasJSONField(?tempd, ?jsf) ^ JSONField(?jsf)
+
+       Rationale:
+         Start, Duration, and End are all subclasses of TemporalData.
+         For each TemporalData individual created by R1–R3, this rule
+         creates a corresponding JSONField individual (?jsf) and links
+         it via hasJSONField. The JSONField individual is later used
+         by the Python notebook generator to identify which column in
+         the trace DataFrame corresponds to each temporal property
+         (e.g., 'start', 'duration', 'end').
+  =========================================================== -->
+  <swrl:Imp rdf:about="#R4_BindTemporalDataToJSONField">
+    <rdfs:label>R4</rdfs:label>
+    <rdfs:comment>
+      Creates a JSONField individual for every TemporalData individual
+      (Start, Duration, End) and links them via hasJSONField. The
+      Python generator reads hasJSONField to determine which DataFrame
+      column name corresponds to each temporal property.
+    </rdfs:comment>
+    <swrl:body>
+      <swrl:AtomList>
+        <rdf:first>
+          <swrl:ClassAtom>
+            <swrl:classPredicate rdf:resource="#TemporalData"/>
+            <swrl:argument1 rdf:resource="urn:swrl:var#tempd"/>
+          </swrl:ClassAtom>
+        </rdf:first>
+        <rdf:rest>
+          <swrl:AtomList>
+            <rdf:first>
+              <swrl:BuiltinAtom>
+                <swrl:builtin rdf:resource="swrlx:makeOWLThing"/>
+                <swrl:arguments>
+                  <rdf:first rdf:resource="urn:swrl:var#jsf"/>
+                  <rdf:rest>
+                    <rdf:first rdf:resource="urn:swrl:var#tempd"/>
+                    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                  </rdf:rest>
+                </swrl:arguments>
+              </swrl:BuiltinAtom>
+            </rdf:first>
+            <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+          </swrl:AtomList>
+        </rdf:rest>
+      </swrl:AtomList>
+    </swrl:body>
+    <swrl:head>
+      <swrl:AtomList>
+        <rdf:first>
+          <swrl:IndividualPropertyAtom>
+            <swrl:propertyPredicate rdf:resource="#hasJSONField"/>
+            <swrl:argument1 rdf:resource="urn:swrl:var#tempd"/>
+            <swrl:argument2 rdf:resource="urn:swrl:var#jsf"/>
+          </swrl:IndividualPropertyAtom>
+        </rdf:first>
+        <rdf:rest>
+          <swrl:AtomList>
+            <rdf:first>
+              <swrl:ClassAtom>
+                <swrl:classPredicate rdf:resource="#JSONField"/>
+                <swrl:argument1 rdf:resource="urn:swrl:var#jsf"/>
+              </swrl:ClassAtom>
+            </rdf:first>
+            <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+          </swrl:AtomList>
+        </rdf:rest>
+      </swrl:AtomList>
+    </swrl:head>
+  </swrl:Imp>
+
+
+  <!-- ===========================================================
+       R5 — Assign a Histogram to every Duration individual
+       ===========================================================
+       Human-readable form:
+         Duration(?dur) ^ swrlx:makeOWLThing(?hist, ?dur)
+           -> hasPlot(?dur, ?hist) ^ Histogram(?hist) ^ hasX-Axis(?hist, ?dur)
+
+       Rationale:
+         A histogram of execution durations is the most fundamental
+         EDA plot for any timed activity. For every Duration individual
+         (?dur) produced by R2, this rule creates a Histogram (?hist),
+         links it to the Duration via hasPlot, and sets the Duration
+         as the X-axis. The generator reads this to emit a
+         plot_histogram(...) cell in the notebook.
+  =========================================================== -->
+  <swrl:Imp rdf:about="#R5_AssignHistogramToDuration">
+    <rdfs:label>R5</rdfs:label>
+    <rdfs:comment>
+      Creates a Histogram plot individual for each Duration individual
+      and maps it via hasPlot. Sets Duration as the X-axis via
+      hasX-Axis. The generator emits a plot_histogram() cell.
+    </rdfs:comment>
+    <swrl:body>
+      <swrl:AtomList>
+        <rdf:first>
+          <swrl:ClassAtom>
+            <swrl:classPredicate rdf:resource="#Duration"/>
+            <swrl:argument1 rdf:resource="urn:swrl:var#dur"/>
+          </swrl:ClassAtom>
+        </rdf:first>
+        <rdf:rest>
+          <swrl:AtomList>
+            <rdf:first>
+              <swrl:BuiltinAtom>
+                <swrl:builtin rdf:resource="swrlx:makeOWLThing"/>
+                <swrl:arguments>
+                  <rdf:first rdf:resource="urn:swrl:var#hist"/>
+                  <rdf:rest>
+                    <rdf:first rdf:resource="urn:swrl:var#dur"/>
+                    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                  </rdf:rest>
+                </swrl:arguments>
+              </swrl:BuiltinAtom>
+            </rdf:first>
+            <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+          </swrl:AtomList>
+        </rdf:rest>
+      </swrl:AtomList>
+    </swrl:body>
+    <swrl:head>
+      <swrl:AtomList>
+        <rdf:first>
+          <swrl:IndividualPropertyAtom>
+            <swrl:propertyPredicate rdf:resource="#hasPlot"/>
+            <swrl:argument1 rdf:resource="urn:swrl:var#dur"/>
+            <swrl:argument2 rdf:resource="urn:swrl:var#hist"/>
+          </swrl:IndividualPropertyAtom>
+        </rdf:first>
+        <rdf:rest>
+          <swrl:AtomList>
+            <rdf:first>
+              <swrl:ClassAtom>
+                <swrl:classPredicate rdf:resource="#Histogram"/>
+                <swrl:argument1 rdf:resource="urn:swrl:var#hist"/>
+              </swrl:ClassAtom>
+            </rdf:first>
+            <rdf:rest>
+              <swrl:AtomList>
+                <rdf:first>
+                  <swrl:IndividualPropertyAtom>
+                    <swrl:propertyPredicate rdf:resource="#hasX-Axis"/>
+                    <swrl:argument1 rdf:resource="urn:swrl:var#hist"/>
+                    <swrl:argument2 rdf:resource="urn:swrl:var#dur"/>
+                  </swrl:IndividualPropertyAtom>
+                </rdf:first>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+              </swrl:AtomList>
+            </rdf:rest>
+          </swrl:AtomList>
+        </rdf:rest>
+      </swrl:AtomList>
+    </swrl:head>
+  </swrl:Imp>
+
+
+  <!-- ===========================================================
+       R6 — Assign a BoxPlot to every Duration individual
+       ===========================================================
+       Human-readable form:
+         Duration(?dur) ^ swrlx:makeOWLThing(?box, ?dur)
+           -> hasPlot(?dur, ?box) ^ BoxPlot(?box) ^ hasX-Axis(?box, ?dur)
+
+       Rationale:
+         Box plots complement histograms by exposing the statistical
+         spread (quartiles, outliers) of activity durations. For every
+         Duration individual (?dur), this rule creates a BoxPlot (?box),
+         links it via hasPlot, and designates Duration as the X-axis.
+         The generator emits a plot_boxplot() cell in the notebook.
+  =========================================================== -->
+  <swrl:Imp rdf:about="#R6_AssignBoxPlotToDuration">
+    <rdfs:label>R6</rdfs:label>
+    <rdfs:comment>
+      Creates a BoxPlot plot individual for each Duration individual
+      and maps it via hasPlot. Sets Duration as the X-axis. The
+      generator emits a plot_boxplot() cell.
+    </rdfs:comment>
+    <swrl:body>
+      <swrl:AtomList>
+        <rdf:first>
+          <swrl:ClassAtom>
+            <swrl:classPredicate rdf:resource="#Duration"/>
+            <swrl:argument1 rdf:resource="urn:swrl:var#dur"/>
+          </swrl:ClassAtom>
+        </rdf:first>
+        <rdf:rest>
+          <swrl:AtomList>
+            <rdf:first>
+              <swrl:BuiltinAtom>
+                <swrl:builtin rdf:resource="swrlx:makeOWLThing"/>
+                <swrl:arguments>
+                  <rdf:first rdf:resource="urn:swrl:var#box"/>
+                  <rdf:rest>
+                    <rdf:first rdf:resource="urn:swrl:var#dur"/>
+                    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                  </rdf:rest>
+                </swrl:arguments>
+              </swrl:BuiltinAtom>
+            </rdf:first>
+            <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+          </swrl:AtomList>
+        </rdf:rest>
+      </swrl:AtomList>
+    </swrl:body>
+    <swrl:head>
+      <swrl:AtomList>
+        <rdf:first>
+          <swrl:IndividualPropertyAtom>
+            <swrl:propertyPredicate rdf:resource="#hasPlot"/>
+            <swrl:argument1 rdf:resource="urn:swrl:var#dur"/>
+            <swrl:argument2 rdf:resource="urn:swrl:var#box"/>
+          </swrl:IndividualPropertyAtom>
+        </rdf:first>
+        <rdf:rest>
+          <swrl:AtomList>
+            <rdf:first>
+              <swrl:ClassAtom>
+                <swrl:classPredicate rdf:resource="#BoxPlot"/>
+                <swrl:argument1 rdf:resource="urn:swrl:var#box"/>
+              </swrl:ClassAtom>
+            </rdf:first>
+            <rdf:rest>
+              <swrl:AtomList>
+                <rdf:first>
+                  <swrl:IndividualPropertyAtom>
+                    <swrl:propertyPredicate rdf:resource="#hasX-Axis"/>
+                    <swrl:argument1 rdf:resource="urn:swrl:var#box"/>
+                    <swrl:argument2 rdf:resource="urn:swrl:var#dur"/>
+                  </swrl:IndividualPropertyAtom>
+                </rdf:first>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+              </swrl:AtomList>
+            </rdf:rest>
+          </swrl:AtomList>
+        </rdf:rest>
+      </swrl:AtomList>
+    </swrl:head>
+  </swrl:Imp>
+
+
+  <!-- ===========================================================
+       R7 — Assign a ScatterPlot to activities that have both
+            a Start and a Duration individual
+       ===========================================================
+       Human-readable form:
+         Activity(?act) ^ Duration(?dur) ^ Start(?st)
+           ^ hasDuration(?act, ?dur) ^ hasStart(?act, ?st)
+           ^ swrlx:makeOWLThing(?scat, ?act)
+           -> hasPlot(?dur, ?scat) ^ hasPlot(?st, ?scat)
+              ^ ScatterPlot(?scat) ^ hasX-Axis(?scat, ?st)
+              ^ hasY-Axis(?scat, ?dur)
+
+       Rationale:
+         Scatter plots of start time (X) vs. duration (Y) reveal
+         temporal patterns such as performance degradation over time
+         or bursty load effects. This rule fires only when an Activity
+         has BOTH a Start (from R1) and a Duration (from R2), ensuring
+         the plot is only generated when meaningful data exists on both
+         axes. The generator emits a plot_scatter() cell.
+  =========================================================== -->
+  <swrl:Imp rdf:about="#R7_AssignScatterPlotToActivityStartDuration">
+    <rdfs:label>R7</rdfs:label>
+    <rdfs:comment>
+      Creates a ScatterPlot for each Activity that has both a Start
+      and a Duration. Sets Start as X-axis and Duration as Y-axis.
+      The generator emits a plot_scatter() cell. Only fires when both
+      temporal properties are present, avoiding incomplete plots.
+    </rdfs:comment>
+    <swrl:body>
+      <swrl:AtomList>
+        <rdf:first>
+          <swrl:ClassAtom>
+            <swrl:classPredicate rdf:resource="#Activity"/>
+            <swrl:argument1 rdf:resource="urn:swrl:var#act"/>
+          </swrl:ClassAtom>
+        </rdf:first>
+        <rdf:rest>
+          <swrl:AtomList>
+            <rdf:first>
+              <swrl:ClassAtom>
+                <swrl:classPredicate rdf:resource="#Duration"/>
+                <swrl:argument1 rdf:resource="urn:swrl:var#dur"/>
+              </swrl:ClassAtom>
+            </rdf:first>
+            <rdf:rest>
+              <swrl:AtomList>
+                <rdf:first>
+                  <swrl:ClassAtom>
+                    <swrl:classPredicate rdf:resource="#Start"/>
+                    <swrl:argument1 rdf:resource="urn:swrl:var#st"/>
+                  </swrl:ClassAtom>
+                </rdf:first>
+                <rdf:rest>
+                  <swrl:AtomList>
+                    <rdf:first>
+                      <swrl:IndividualPropertyAtom>
+                        <swrl:propertyPredicate rdf:resource="#hasDuration"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#act"/>
+                        <swrl:argument2 rdf:resource="urn:swrl:var#dur"/>
+                      </swrl:IndividualPropertyAtom>
+                    </rdf:first>
+                    <rdf:rest>
+                      <swrl:AtomList>
+                        <rdf:first>
+                          <swrl:IndividualPropertyAtom>
+                            <swrl:propertyPredicate rdf:resource="#hasStart"/>
+                            <swrl:argument1 rdf:resource="urn:swrl:var#act"/>
+                            <swrl:argument2 rdf:resource="urn:swrl:var#st"/>
+                          </swrl:IndividualPropertyAtom>
+                        </rdf:first>
+                        <rdf:rest>
+                          <swrl:AtomList>
+                            <rdf:first>
+                              <swrl:BuiltinAtom>
+                                <swrl:builtin rdf:resource="swrlx:makeOWLThing"/>
+                                <swrl:arguments>
+                                  <rdf:first rdf:resource="urn:swrl:var#scat"/>
+                                  <rdf:rest>
+                                    <rdf:first rdf:resource="urn:swrl:var#act"/>
+                                    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                  </rdf:rest>
+                                </swrl:arguments>
+                              </swrl:BuiltinAtom>
+                            </rdf:first>
+                            <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          </swrl:AtomList>
+                        </rdf:rest>
+                      </swrl:AtomList>
+                    </rdf:rest>
+                  </swrl:AtomList>
+                </rdf:rest>
+              </swrl:AtomList>
+            </rdf:rest>
+          </swrl:AtomList>
+        </rdf:rest>
+      </swrl:AtomList>
+    </swrl:body>
+    <swrl:head>
+      <swrl:AtomList>
+        <rdf:first>
+          <swrl:IndividualPropertyAtom>
+            <swrl:propertyPredicate rdf:resource="#hasPlot"/>
+            <swrl:argument1 rdf:resource="urn:swrl:var#dur"/>
+            <swrl:argument2 rdf:resource="urn:swrl:var#scat"/>
+          </swrl:IndividualPropertyAtom>
+        </rdf:first>
+        <rdf:rest>
+          <swrl:AtomList>
+            <rdf:first>
+              <swrl:IndividualPropertyAtom>
+                <swrl:propertyPredicate rdf:resource="#hasPlot"/>
+                <swrl:argument1 rdf:resource="urn:swrl:var#st"/>
+                <swrl:argument2 rdf:resource="urn:swrl:var#scat"/>
+              </swrl:IndividualPropertyAtom>
+            </rdf:first>
+            <rdf:rest>
+              <swrl:AtomList>
+                <rdf:first>
+                  <swrl:ClassAtom>
+                    <swrl:classPredicate rdf:resource="#ScatterPlot"/>
+                    <swrl:argument1 rdf:resource="urn:swrl:var#scat"/>
+                  </swrl:ClassAtom>
+                </rdf:first>
+                <rdf:rest>
+                  <swrl:AtomList>
+                    <rdf:first>
+                      <swrl:IndividualPropertyAtom>
+                        <swrl:propertyPredicate rdf:resource="#hasX-Axis"/>
+                        <swrl:argument1 rdf:resource="urn:swrl:var#scat"/>
+                        <swrl:argument2 rdf:resource="urn:swrl:var#st"/>
+                      </swrl:IndividualPropertyAtom>
+                    </rdf:first>
+                    <rdf:rest>
+                      <swrl:AtomList>
+                        <rdf:first>
+                          <swrl:IndividualPropertyAtom>
+                            <swrl:propertyPredicate rdf:resource="#hasY-Axis"/>
+                            <swrl:argument1 rdf:resource="urn:swrl:var#scat"/>
+                            <swrl:argument2 rdf:resource="urn:swrl:var#dur"/>
+                          </swrl:IndividualPropertyAtom>
+                        </rdf:first>
+                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                      </swrl:AtomList>
+                    </rdf:rest>
+                  </swrl:AtomList>
+                </rdf:rest>
+              </swrl:AtomList>
+            </rdf:rest>
+          </swrl:AtomList>
+        </rdf:rest>
+      </swrl:AtomList>
+    </swrl:head>
+  </swrl:Imp>
+
+
+  <!-- ===========================================================
+       R8 — Assign a LineChart to every Duration individual
+       ===========================================================
+       Human-readable form:
+         Duration(?dur) ^ swrlx:makeOWLThing(?line, ?dur)
+           -> hasPlot(?dur, ?line) ^ LineChart(?line) ^ hasX-Axis(?line, ?dur)
+
+       Rationale:
+         Line charts of duration over sequential observations reveal
+         trends and temporal drift in microservice performance. For
+         every Duration individual (?dur), this rule creates a
+         LineChart (?line), links it via hasPlot, and sets Duration
+         as the X-axis. The generator emits a plot_scatter() (line
+         variant) cell in the notebook.
+  =========================================================== -->
+  <swrl:Imp rdf:about="#R8_AssignLineChartToDuration">
+    <rdfs:label>R8</rdfs:label>
+    <rdfs:comment>
+      Creates a LineChart plot individual for each Duration individual
+      and maps it via hasPlot. Sets Duration as the X-axis. Useful for
+      detecting performance trends over time. The generator emits a
+      line-mode scatter cell.
+    </rdfs:comment>
+    <swrl:body>
+      <swrl:AtomList>
+        <rdf:first>
+          <swrl:ClassAtom>
+            <swrl:classPredicate rdf:resource="#Duration"/>
+            <swrl:argument1 rdf:resource="urn:swrl:var#dur"/>
+          </swrl:ClassAtom>
+        </rdf:first>
+        <rdf:rest>
+          <swrl:AtomList>
+            <rdf:first>
+              <swrl:BuiltinAtom>
+                <swrl:builtin rdf:resource="swrlx:makeOWLThing"/>
+                <swrl:arguments>
+                  <rdf:first rdf:resource="urn:swrl:var#line"/>
+                  <rdf:rest>
+                    <rdf:first rdf:resource="urn:swrl:var#dur"/>
+                    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                  </rdf:rest>
+                </swrl:arguments>
+              </swrl:BuiltinAtom>
+            </rdf:first>
+            <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+          </swrl:AtomList>
+        </rdf:rest>
+      </swrl:AtomList>
+    </swrl:body>
+    <swrl:head>
+      <swrl:AtomList>
+        <rdf:first>
+          <swrl:IndividualPropertyAtom>
+            <swrl:propertyPredicate rdf:resource="#hasPlot"/>
+            <swrl:argument1 rdf:resource="urn:swrl:var#dur"/>
+            <swrl:argument2 rdf:resource="urn:swrl:var#line"/>
+          </swrl:IndividualPropertyAtom>
+        </rdf:first>
+        <rdf:rest>
+          <swrl:AtomList>
+            <rdf:first>
+              <swrl:ClassAtom>
+                <swrl:classPredicate rdf:resource="#LineChart"/>
+                <swrl:argument1 rdf:resource="urn:swrl:var#line"/>
+              </swrl:ClassAtom>
+            </rdf:first>
+            <rdf:rest>
+              <swrl:AtomList>
+                <rdf:first>
+                  <swrl:IndividualPropertyAtom>
+                    <swrl:propertyPredicate rdf:resource="#hasX-Axis"/>
+                    <swrl:argument1 rdf:resource="urn:swrl:var#line"/>
+                    <swrl:argument2 rdf:resource="urn:swrl:var#dur"/>
+                  </swrl:IndividualPropertyAtom>
+                </rdf:first>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+              </swrl:AtomList>
+            </rdf:rest>
+          </swrl:AtomList>
+        </rdf:rest>
+      </swrl:AtomList>
+    </swrl:head>
+  </swrl:Imp>
+
+
+</SWRLRules>
