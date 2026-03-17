@@ -173,12 +173,12 @@ Produces an SVG graph of all service-operation pairs and their `CHILD_OF` relati
 
 ## Data
 
-The `data/traces.json` file contains distributed tracing data collected from the [TrainTicket](https://github.com/FudanSELab/train-ticket) microservice benchmark system using [Jaeger](https://www.jaegertracing.io/).
+The `data/sample-traces.json` file contains distributed tracing data collected from the [TrainTicket](https://github.com/FudanSELab/train-ticket) microservice benchmark system using [Jaeger](https://www.jaegertracing.io/).
 
 | Property | Value |
 |---|---|
 | Format | Jaeger JSON export |
-| Size | ~172 MB |
+| Size | ~1 MB |
 | Services | 10 (e.g., `ts-order-service`, `ts-travel-service`) |
 | Operations | 15+ (e.g., `queryInfo`, `calculateSoldTicket`, `GET`) |
 | Trace structure | `traceID` → `spans[]` → `spanID`, `operationName`, `startTime`, `duration`, `references` |
