@@ -11,7 +11,6 @@ Welcome to the companion repository for the paper **"Automated Setup of Explorat
 5. [Usage](#usage)
 6. [Data](#data)
 7. [License](#license)
-8. [Citation](#citation)
 
 ---
 
@@ -23,7 +22,7 @@ Modern microservice systems generate large volumes of distributed tracing data (
 2. Applies SWRL inference rules in Protégé to automatically derive which plots (histograms, box plots, scatter plots, etc.) are appropriate for each activity.
 3. Uses the reasoned ontology as input to a Python generator that produces ready-to-run Jupyter notebooks for EDA — without any manual coding.
 
-The approach is demonstrated on the **TrainTicket** microservice benchmark, with trace data collected via **Jaeger**.
+The approach is demonstrated on the **TrainTicket** microservice benchmark, with trace data collected via **Jaeger**. The overall knowledge-base architecture is shown in [Figure 1](#ontologies).
 
 ---
 
@@ -32,12 +31,14 @@ The approach is demonstrated on the **TrainTicket** microservice benchmark, with
 ```
 MicroservicesOntologies/
 ├── data/
-│   └── traces.json                   # Jaeger trace data (172 MB, TrainTicket benchmark)
+│   └── sample-traces.json            # Jaeger trace data (172 MB, TrainTicket benchmark)
 ├── documentation/
-│   └── ontology-guide.txt  # Internal workflow notes
+│   └── ontology-guide.txt            # Internal workflow notes
+├── Figures/
+│   └── Knowledge-base_with_SWRL.png  # Architecture diagram: ontology layers + SWRL inference
 ├── generator/
-│   ├── hierarchy-DFS.py        # Main EDA notebook generator (DFS over OWL hierarchy)
-│   ├── dag-generator.py  # Call graph visualiser
+│   ├── hierarchy-DFS.py              # Main EDA notebook generator (DFS over OWL hierarchy)
+│   ├── dag-generator.py              # Call graph visualiser
 │   └── Requirements.txt              # Python dependencies
 ├── ontologies/
 │   ├── activity.owl                  # Base activity ontology
@@ -48,15 +49,23 @@ MicroservicesOntologies/
 │   ├── extended-activity-onto.owx    # Combined ontology (all imports + SWRL rules, reasoner input)
 │   └── big-onto.owx                  # Post-reasoning ontology with all inferred axioms (generator input)
 ├── output/
-│   └── hierarchy_Notebook.ipynb    # Generated EDA notebook
-│   └── service_operation_pairs.svg # Dag graph
+│   └── hierarchy_Notebook.ipynb     # Generated EDA notebook
+│   └── service_operation_pairs.svg  # Dag graph
 └── rules/
-    └── swrl-rules.txt                # SWRL inference rules (XML format with descriptions)
+    └── swrl-rules.txt               # SWRL inference rules (XML format with descriptions)
 ```
 
 ---
 
 ## Ontologies
+
+The figure below illustrates the full knowledge-base architecture. The `ActivityOntology` sits at the root and is extended by the `MicroserviceActivity` and `TemporalActivity` ontologies. These, together with the `Observational` and `Visualization` ontologies, are integrated into the `IntegratedActivity Ontology`. Finally, SWRL inference rules are applied to produce the `CompleteInference Ontology`, which drives automated visualisation selection.
+
+![Knowledge Base Architecture with SWRL Rules](Figures/Knowledge-base_with_SWRL.png)
+
+*Figure 1 — Knowledge-base architecture showing the ontology layer hierarchy and the SWRL rule application step that infers appropriate visualisations for each microservice activity.*
+
+---
 
 ### 1. Activity Ontology (`activity.owl`)
 
@@ -154,7 +163,7 @@ jupyter notebook output/hierarchy_Notebook.ipynb
 ```
 
 The notebook will:
-- Load `data/traces.json` (Jaeger trace data)
+- Load `data/sample-traces.json` (Jaeger trace data)
 - Parse spans into a Pandas DataFrame
 - Render interactive histograms, box plots, scatter plots, parallel coordinates, and combined drill-down plots for each activity in the hierarchy
 
@@ -178,7 +187,7 @@ The `data/sample-traces.json` file contains distributed tracing data collected f
 | Property | Value |
 |---|---|
 | Format | Jaeger JSON export |
-| Size | ~1 MB |
+| Size | ~172 MB |
 | Services | 10 (e.g., `ts-order-service`, `ts-travel-service`) |
 | Operations | 15+ (e.g., `queryInfo`, `calculateSoldTicket`, `GET`) |
 | Trace structure | `traceID` → `spans[]` → `spanID`, `operationName`, `startTime`, `duration`, `references` |
@@ -187,28 +196,11 @@ The `data/sample-traces.json` file contains distributed tracing data collected f
 
 ## License
 
-This repository is licensed under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license.
+This repository is licensed under the **Apache License 2.0**.
 
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
-You are free to **share** and **adapt** all materials in this repository (ontologies, code, data, notebooks) for any purpose, including commercial use, as long as you give appropriate credit to the original authors. See the [`LICENSE`](./LICENSE) file for the full legal text.
-
-> If you use these artefacts in your research, please cite the paper as shown in the [Citation](#citation) section below.
-
----
-
-## Citation
-
-If you use this repository or the ontologies in your research, please cite:
-
-```bibtex
-@article{algburi2026eda,
-  title   = {Automated Setup of Exploratory Data Analysis for Microservice Architectures},
-  author  = {Al-Gburi, Noor and Kocsis, Imre},
-  journal = {Periodica Polytechnica Electrical Engineering and Computer Science},
-  year    = {2026}
-}
-```
+You are free to use, reproduce, modify, and distribute all materials in this repository (ontologies, code, data, notebooks) for any purpose, including commercial use, subject to the conditions of the Apache 2.0 License. See the [`LICENSE`](./LICENSE) file for the full legal text.
 
 ---
 
