@@ -35,6 +35,8 @@ networkx>=2.8             # Directed graph construction for service-operation ca
 # --- Notebook Execution Environment ---
 jupyter>=1.0              # Required to open and run the generated .ipynb notebooks
 
+pygraphviz>=1.10 
+
 # =============================================================================
 # SYSTEM DEPENDENCY (not installable via pip):
 #

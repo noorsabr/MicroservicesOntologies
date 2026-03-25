@@ -13,7 +13,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ONTOLOGY_PATH = os.path.join(BASE_DIR, "ontologies", "big-onto")
 
 # Output: generated EDA notebook
-NOTEBOOK_OUTPUT_PATH = os.path.join(BASE_DIR, "output", "clean-hierarchy_Notebook.ipynb")
+NOTEBOOK_OUTPUT_PATH = os.path.join(BASE_DIR, "output", "hierarchy_Notebook.ipynb")
 
 # Trace data path used inside the generated notebook cells
 # (relative to the output/ directory where the notebook will be executed)

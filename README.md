@@ -31,7 +31,7 @@ The approach is demonstrated on the **TrainTicket** microservice benchmark, with
 ```
 MicroservicesOntologies/
 ├── data/
-│   └── sample-traces.json            # Jaeger trace data (172 MB, TrainTicket benchmark)
+│   └── traces.json            # Jaeger trace data (172 MB, TrainTicket benchmark)
 ├── documentation/
 │   └── ontology-guide.txt            # Internal workflow notes
 ├── Figures/
@@ -163,7 +163,7 @@ jupyter notebook output/hierarchy_Notebook.ipynb
 ```
 
 The notebook will:
-- Load `data/sample-traces.json` (Jaeger trace data)
+- Load `data/traces.json` (Jaeger trace data)
 - Parse spans into a Pandas DataFrame
 - Render interactive histograms, box plots, scatter plots, parallel coordinates, and combined drill-down plots for each activity in the hierarchy
 
@@ -182,7 +182,7 @@ Produces an SVG graph of all service-operation pairs and their `CHILD_OF` relati
 
 ## Data
 
-The `data/sample-traces.json` file contains distributed tracing data collected from the [TrainTicket](https://github.com/FudanSELab/train-ticket) microservice benchmark system using [Jaeger](https://www.jaegertracing.io/).
+The `data/traces.json` file contains distributed tracing data collected from the [TrainTicket](https://github.com/FudanSELab/train-ticket) microservice benchmark system using [Jaeger](https://www.jaegertracing.io/).
 
 | Property | Value |
 |---|---|
