@@ -1,0 +1,11 @@
+pandas>=1.5
+numpy>=1.23
+matplotlib>=3.6
+seaborn>=0.12
+plotly>=5.13
+hvplot>=0.8
+hiplot>=0.1
+holoviews>=1.15
+datashader>=0.14
+jupyter
+ipykernel
