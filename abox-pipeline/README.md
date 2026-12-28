@@ -51,6 +51,3 @@ Open the generated notebook from the working directory so it can find `./traces.
 jupyter notebook Generated_hierarchy_notebook.ipynb
 ```
 
-## Scope of the example outputs
-
-Both example ontology outputs contain 199 named individuals. The schema extraction step excludes the SWRL rules in the source ontology, so these files do not demonstrate SWRL visualization inference. The example notebook contains a saved plotting error in the span-count visualization.
