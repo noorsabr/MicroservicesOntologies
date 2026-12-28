@@ -1,0 +1,27 @@
+{"activity": "ts_basic_service_GET", "parent": ["ts_basic_service_queryForStationId", "ts_basic_service_queryForTravel"], "children": ["ts_price_service_query", "ts_route_service_queryById", "ts_station_service_queryForStationId", "ts_train_service_retrieve"], "siblings": []}
+{"activity": "ts_basic_service_error", "parent": null, "children": [], "siblings": []}
+{"activity": "ts_basic_service_queryForStationId", "parent": "ts_ticketinfo_service_GET", "children": ["ts_basic_service_GET"], "siblings": []}
+{"activity": "ts_basic_service_queryForTravel", "parent": "ts_ticketinfo_service_POST", "children": ["ts_basic_service_GET"], "siblings": []}
+{"activity": "ts_config_service_retrieve", "parent": "ts_seat_service_GET", "children": [], "siblings": ["ts_travel_service_getRouteByTripId", "ts_travel_service_getTrainTypeByTripId"]}
+{"activity": "ts_order_service_calculateSoldTicket", "parent": "ts_travel_service_GET", "children": [], "siblings": ["ts_route_service_queryById", "ts_ticketinfo_service_queryForStationId", "ts_train_service_retrieve"]}
+{"activity": "ts_order_service_getTicketListByDateAndTripId", "parent": "ts_seat_service_POST", "children": [], "siblings": []}
+{"activity": "ts_price_service_query", "parent": "ts_basic_service_GET", "children": [], "siblings": ["ts_route_service_queryById", "ts_station_service_queryForStationId", "ts_train_service_retrieve"]}
+{"activity": "ts_route_service_queryById", "parent": ["ts_basic_service_GET", "ts_travel_service_GET"], "children": [], "siblings": ["ts_order_service_calculateSoldTicket", "ts_price_service_query", "ts_station_service_queryForStationId", "ts_ticketinfo_service_queryForStationId", "ts_train_service_retrieve"]}
+{"activity": "ts_seat_service_GET", "parent": "ts_seat_service_getLeftTicketOfInterval", "children": ["ts_config_service_retrieve", "ts_travel_service_getRouteByTripId", "ts_travel_service_getTrainTypeByTripId"], "siblings": ["ts_seat_service_POST"]}
+{"activity": "ts_seat_service_POST", "parent": "ts_seat_service_getLeftTicketOfInterval", "children": ["ts_order_service_getTicketListByDateAndTripId"], "siblings": ["ts_seat_service_GET"]}
+{"activity": "ts_seat_service_getLeftTicketOfInterval", "parent": "ts_travel_service_POST", "children": ["ts_seat_service_GET", "ts_seat_service_POST"], "siblings": ["ts_ticketinfo_service_queryForTravel"]}
+{"activity": "ts_station_service_error", "parent": null, "children": [], "siblings": []}
+{"activity": "ts_station_service_queryForStationId", "parent": "ts_basic_service_GET", "children": [], "siblings": ["ts_price_service_query", "ts_route_service_queryById", "ts_train_service_retrieve"]}
+{"activity": "ts_ticketinfo_service_GET", "parent": "ts_ticketinfo_service_queryForStationId", "children": ["ts_basic_service_queryForStationId"], "siblings": []}
+{"activity": "ts_ticketinfo_service_POST", "parent": "ts_ticketinfo_service_queryForTravel", "children": ["ts_basic_service_queryForTravel"], "siblings": []}
+{"activity": "ts_ticketinfo_service_error", "parent": null, "children": [], "siblings": []}
+{"activity": "ts_ticketinfo_service_queryForStationId", "parent": "ts_travel_service_GET", "children": ["ts_ticketinfo_service_GET"], "siblings": ["ts_order_service_calculateSoldTicket", "ts_route_service_queryById", "ts_train_service_retrieve"]}
+{"activity": "ts_ticketinfo_service_queryForTravel", "parent": "ts_travel_service_POST", "children": ["ts_ticketinfo_service_POST"], "siblings": ["ts_seat_service_getLeftTicketOfInterval"]}
+{"activity": "ts_train_service_retrieve", "parent": ["ts_basic_service_GET", "ts_travel_service_GET"], "children": [], "siblings": ["ts_order_service_calculateSoldTicket", "ts_price_service_query", "ts_route_service_queryById", "ts_station_service_queryForStationId", "ts_ticketinfo_service_queryForStationId"]}
+{"activity": "ts_travel_service_GET", "parent": ["ts_travel_service_getRouteByTripId", "ts_travel_service_getTrainTypeByTripId", "ts_travel_service_queryInfo"], "children": ["ts_order_service_calculateSoldTicket", "ts_route_service_queryById", "ts_ticketinfo_service_queryForStationId", "ts_train_service_retrieve"], "siblings": ["ts_travel_service_POST"]}
+{"activity": "ts_travel_service_POST", "parent": "ts_travel_service_queryInfo", "children": ["ts_seat_service_getLeftTicketOfInterval", "ts_ticketinfo_service_queryForTravel"], "siblings": ["ts_travel_service_GET"]}
+{"activity": "ts_travel_service_error", "parent": null, "children": [], "siblings": []}
+{"activity": "ts_travel_service_getRouteByTripId", "parent": "ts_seat_service_GET", "children": ["ts_travel_service_GET"], "siblings": ["ts_config_service_retrieve", "ts_travel_service_getTrainTypeByTripId"]}
+{"activity": "ts_travel_service_getTrainTypeByTripId", "parent": "ts_seat_service_GET", "children": ["ts_travel_service_GET"], "siblings": ["ts_config_service_retrieve", "ts_travel_service_getRouteByTripId"]}
+{"activity": "ts_travel_service_queryInfo", "parent": null, "children": ["ts_travel_service_GET", "ts_travel_service_POST"], "siblings": []}
+{"activity": "ts_travel_service_retrieve", "parent": null, "children": [], "siblings": []}

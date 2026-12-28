@@ -30,6 +30,7 @@ The approach is demonstrated on the **TrainTicket** microservice benchmark, with
 
 ```
 MicroservicesOntologies/
+├── abox-pipeline/                    # Automated ABox population and example outputs
 ├── data/
 │   └── traces.json            # Jaeger trace data (172 MB, TrainTicket benchmark)
 ├── documentation/
@@ -47,10 +48,11 @@ MicroservicesOntologies/
 │   ├── json-onto.owx                 # JSON structure ontology
 │   ├── temporal-onto.owx             # Temporal properties ontology
 │   ├── extended-activity-onto.owx    # Combined ontology (all imports + SWRL rules, reasoner input)
-│   └── big-onto.owx                  # Post-reasoning ontology with all inferred axioms (generator input)
+│   └── big-onto                      # Post-reasoning ontology with all inferred axioms (generator input)
 ├── output/
 │   └── hierarchy_Notebook.ipynb     # Generated EDA notebook
 │   └── service_operation_pairs.svg  # Dag graph
+├── study/                            # User evaluation materials
 └── rules/
     └── swrl-rules.txt               # SWRL inference rules (XML format with descriptions)
 ```
@@ -89,9 +91,9 @@ The figure below illustrates the full knowledge-base architecture. The `Activity
 
 ### 6. Extended Activity + All Imports (`extended-activity-onto.owx`)
 
-- **Description**: The combined master ontology that imports all modular ontologies above and embeds the SWRL inference rules. This is the file to open in **Protégé** to run the reasoning pipeline. After reasoning and exporting inferred axioms, this produces the `big-onto.owx` file used by the generator.
+- **Description**: The combined master ontology that imports all modular ontologies above and embeds the SWRL inference rules. This is the file to open in **Protégé** to run the reasoning pipeline. After reasoning and exporting inferred axioms, this produces the `big-onto` file used by the generator.
 
-### 7. Reasoned Ontology (`big-onto.owx`)
+### 7. Reasoned Ontology (`big-onto`)
 
 - **Description**: The post-reasoning ontology containing all original axioms plus every inferred axiom produced by applying the SWRL rules. This file is the direct input to the Python notebook generator (`hierarchy-DFS.py`). It was exported from Protégé after running the SWRL → Drools → OWL pipeline.
 
@@ -125,13 +127,21 @@ pip install owlready2 nbformat plotly pandas numpy matplotlib seaborn holoviews 
 
 ---
 
+## Automated ABox Population
+
+The `abox-pipeline/` directory provides a Python pipeline for automatically populating the ABox from distributed tracing data. It extracts service-operation pairs and their parent-child and sibling relationships, and generates activity, temporal, and JSON field individuals.
+
+The pipeline also supports hierarchical EDA notebook generation. Example outputs and execution instructions are available in the [abox-pipeline directory](abox-pipeline/README.md).
+
+---
+
 ## Usage
 
 The pipeline has three stages: **Ontology Reasoning → Notebook Generation → EDA Notebook Execution**.
 
 ### Stage 1 — Ontology Reasoning in Protégé
 
-> Skip this stage if you use the pre-built `ontologies/big-onto.owx` file directly.
+> Skip this stage if you use the pre-built `ontologies/big-onto` file directly.
 
 1. Open **Protégé** and load `ontologies/extended-activity-onto.owx`.
 2. Verify that all imports resolve under **Active Ontology → Direct Imports**:
@@ -141,7 +151,7 @@ The pipeline has three stages: **Ontology Reasoning → Notebook Generation → 
 3. Open the **SWRL Rules tab** and add all rules from `rules/swrl-rules.txt`.
 4. Start the reasoner (**Reasoner → HermiT** or **Pellet**).
 5. In the SWRL tab: click **OWL+SWRL → Drools**, then **Run Drools**, then **Drools → OWL**.
-6. Export the resulting ontology: **File → Save As** → save as `ontologies/big-onto.owx`.
+6. Export the resulting ontology: **File → Save As** → save as `ontologies/big-onto`.
 
 ### Stage 2 — Generate the EDA Notebook
 
@@ -151,7 +161,7 @@ python hierarchy-DFS.py
 ```
 
 This script:
-- Loads `ontologies/big-onto.owx` using `owlready2`
+- Loads `ontologies/big-onto` using `owlready2`
 - Traverses the activity hierarchy using Depth-First Search
 - Reads visualisation assignments from the inferred ontology
 - Writes a ready-to-run Jupyter notebook to `output/hierarchy_Notebook.ipynb`
